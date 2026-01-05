@@ -1,0 +1,328 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+html {
+  font-size: 62.5%;
+}
+:root {
+  --primary-color: rgb(0, 31, 52);
+  --primary-dark: rgb(23, 48, 65);
+  --secondry-color: rgb(220, 220, 220);
+  --third-color: rgb(0, 170, 250);
+  --heading1-size: calc(2.5rem + 1vw);
+  --heading2-size: calc(1rem + 1vw);
+  --paragraph-size: calc(0.8rem + 1vw);
+  --bold1: 400;
+  --bold2: 600;
+  --bold3: bold;
+  --transition: 0.3s;
+}
+body,
+header,
+main,
+main .container,
+section,
+.city,
+.services .top,
+.bottom .cards .logo,
+.contact,
+footer {
+  width: 100%;
+}
+body {
+  overflow-x: hidden;
+}
+h1 {
+  font-size: var(--heading1-size);
+}
+h2,
+a {
+  font-size: var(--heading2-size);
+}
+p {
+  font-size: var(--paragraph-size);
+}
+/* Header */
+header {
+  background-color: var(--primary-color);
+  padding: 2rem 14rem;
+  position: fixed;
+  z-index: 100;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar .box img {
+  width: 6rem;
+}
+.navbar .box ul {
+  display: flex;
+  gap: 15rem;
+  list-style-type: none;
+}
+.navbar .box ul li a {
+  color: var(--secondry-color);
+  text-decoration: none;
+  font-weight: var(--bold2);
+  font-size: var(--heading2-size);
+  transition: var(--transition);
+}
+.navbar .box ul li:hover a {
+  color: var(--third-color);
+}
+
+/* Main - first page*/
+main {
+  background-image: url(img/landing-page.jpg);
+  height: 100vh;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+main .container {
+  background-color: rgba(0, 0, 0, 0.3);
+  position: relative;
+  height: 100vh;
+}
+main .container .box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+}
+main .container .box h2 {
+  font-weight: var(--bold1);
+  margin: 4rem 0;
+}
+main .container .box button {
+  padding: 1rem 3rem;
+  background-color: var(--third-color);
+  border: none;
+  color: white;
+  transition: var(--transition);
+  font-size: var(--heading2-size);
+}
+main .container .box button:hover {
+  background-color: var(--primary-color);
+  cursor: pointer;
+}
+
+/* second page */
+.city {
+  height: 100vh;
+  background-image: url(img/new-york-page.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.city .container {
+  padding: 20% 10rem;
+  color: var(--primary-color);
+  position: relative;
+}
+.city .container h1 {
+  border-bottom: 0.7rem solid var(--primary-color);
+  display: inline-block;
+  padding: 0.4rem 0;
+  margin: 3rem 0;
+}
+.city .container h2 {
+  font-weight: var(--bold1);
+}
+.city .container img {
+  position: absolute;
+  top: 0%;
+  right: 0%;
+  width: 60%;
+  animation: cloudanimation 3s infinite alternate ease-in-out;
+  z-index: -1;
+}
+
+@keyframes cloudanimation {
+  from {
+    transform: translate(10%, -10%);
+  }
+  to {
+    transform: translate(0%, 0%);
+  }
+}
+
+/* Services - third page */
+.services .top {
+  padding: 5rem;
+  text-align: center;
+  background-color: var(--primary-dark);
+  color: var(--secondry-color);
+}
+.services .top h2 {
+  font-weight: var(--bold1);
+  margin-top: 2rem;
+}
+.services .bottom {
+  width: 80%;
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  margin: 20rem auto;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+.bottom .cards {
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.2);
+  width: 30%;
+  flex-grow: 1;
+}
+.bottom .cards .logo {
+  background-color: var(--primary-dark);
+  padding: 1rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 6vh;
+}
+.bottom .cards .logo img {
+  height: 90%;
+}
+.bottom .cards .txts {
+  padding: 4rem;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-content: center;
+}
+
+/* Last page - contact us page */
+
+.contact {
+  background-image: linear-gradient(
+      to right,
+      rgba(226, 226, 226, 0.1),
+      rgba(0, 0, 0, 0.2)
+    ),
+    url(img/contact-mountain.png);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 80px;
+  height: 100vh;
+}
+.mainbox {
+  width: 60%;
+  margin: auto;
+  padding-top: 3rem;
+  background-color: rgba(0, 0, 0, 0.8);
+  text-align: center;
+  color: var(--secondry-color);
+  border-radius: 2rem;
+  overflow: hidden;
+}
+.mainbox h1 {
+  margin-bottom: 4rem;
+}
+.mainbox .inputs input {
+  padding: 0.6rem;
+  width: 40%;
+  margin: 2rem auto;
+  border: none;
+  outline: none;
+}
+.mainbox .inputs label {
+  font-size: var(--paragraph-size);
+  margin-right: 2rem;
+}
+.mainbox button {
+  width: 100%;
+  background-color: var(--third-color);
+  font-size: var(--paragraph-size);
+  color: var(--secondry-color);
+  outline: none;
+  border: none;
+  padding: 1rem;
+  margin-top: 6rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.mainbox button:hover {
+  background-color: var(--primary-dark);
+}
+
+/* footer */
+
+footer {
+  background-color: var(--primary-color);
+  padding: 3rem 15rem;
+}
+footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--heading2-size);
+  color: var(--secondry-color);
+  font-weight: var(--bold3);
+}
+footer .container .right img {
+  width: 2.5rem;
+}
+footer ul {
+  list-style: none;
+  display: flex;
+  gap: 30rem;
+}
+footer ul li {
+  transition: var(--transition);
+}
+footer ul li:hover {
+  transform: scale(1.4);
+}
+
+/* Media queries */
+
+@media screen and (max-width: 450px) {
+  .city .container img {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 740px) {
+  header {
+    padding: 1rem 3rem;
+  }
+  .navbar {
+    justify-content: center;
+    column-gap: 2rem;
+  }
+  .navbar .box img {
+    width: 3rem;
+  }
+  .navbar .box ul {
+    gap: 3rem;
+  }
+  .services .bottom {
+    flex-direction: column;
+    margin: 7rem auto;
+  }
+  .bottom .cards {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 900px) {
+  footer .container {
+    justify-content: center;
+  }
+  footer ul {
+    gap: 5rem;
+    margin-left: 2rem;
+    justify-content: center;
+  }
+}
